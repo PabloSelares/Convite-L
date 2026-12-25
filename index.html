@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bora, Leyane?</title>
+<meta name="claude:search" content="Convite informal e interativo para jogar futvôlei e sair pra comer. Tem um botão Sim e um botão Não que foge quando se tenta tocar. Visual de praia com cores quentes.">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:linear-gradient(#5cc8e8,#bfeaf5 55%,#f6d99a 55%,#f0c877);font-family:system-ui,sans-serif;color:#21324a;overflow:hidden}
+main{background:#fffaf0;border-radius:24px;padding:28px 22px;max-width:360px;width:100%;box-sizing:border-box;text-align:center;box-shadow:0 14px 40px #0003}
+.bola{font-size:56px;animation:pula 1s ease-in-out infinite alternate}
+@keyframes pula{to{transform:translateY(-12px) rotate(25deg)}}
+h1{margin:12px 0;font-size:28px}
+p{font-size:17px;line-height:1.5}
+.data{display:inline-block;background:#ffe08a;border-radius:99px;padding:6px 14px;font-weight:700}
+.botoes{display:flex;gap:14px;justify-content:center;margin-top:18px;min-height:52px}
+button{font:700 18px system-ui,sans-serif;border:0;border-radius:99px;padding:14px 26px;cursor:pointer;touch-action:none;white-space:nowrap}
+#sim{background:#ff6b4a;color:#fff}
+#nao{background:#dfe5ee;color:#21324a}
+#nao.fugindo{position:fixed;z-index:9;transition:left .18s,top .18s}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="bola" aria-hidden="true">🏐</div>
+  <div id="convite">
+    <h1>Ei, Leyane! 👋</h1>
+    <p>Vamos jogar um futvôlei e depois sair pra comer alguma coisa? E se tu errar a chapa, eu vou rir 😂</p>
+    <p class="data">📅 Segunda, 11 de janeiro</p>
+    <p>E aí, topa?</p>
+    <p>E feliz Natal, viu! 🎄✨</p>
+    <div class="botoes">
+      <button id="sim" type="button">Sim! 😍</button>
+      <button id="nao" type="button">Não 🙄</button>
+    </div>
+  </div>
+  <div id="festa" hidden>
+    <h1>Aeee! 🎉</h1>
+    <p>Sabia que tu não ia recusar! Dia <b>11/01</b> tá marcado: futvôlei e depois o rango. 🍔</p>
+  </div>
+</main>
+<script>
+const nao = document.getElementById('nao'), sim = document.getElementById('sim');
+function foge(e){
+  if(e) e.preventDefault();
+  const w = nao.offsetWidth, h = nao.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const atual = nao.getBoundingClientRect(), s = sim.getBoundingClientRect();
+  if(!nao.classList.contains('fugindo')){
+    document.body.appendChild(nao);
+    nao.classList.add('fugindo');
+    nao.style.left = atual.left+'px'; nao.style.top = atual.top+'px';
+    nao.offsetWidth;
+  }
+  let x, y, i = 0;
+  do{
+    x = 10 + Math.random()*Math.max(0, vw-w-20);
+    y = 10 + Math.random()*Math.max(0, vh-h-20);
+  }while(++i < 60 && (Math.hypot(x-atual.left, y-atual.top) < 130 ||
+    (x < s.right+20 && x+w > s.left-20 && y < s.bottom+20 && y+h > s.top-20)));
+  nao.style.left = x+'px'; nao.style.top = y+'px';
+}
+['pointerenter','pointerdown','click','focus'].forEach(t => nao.addEventListener(t, foge));
+sim.addEventListener('click', () => {
+  document.getElementById('convite').hidden = true;
+  document.getElementById('festa').hidden = false;
+  nao.hidden = true;
+});
+</script>
+</body>
+</html>
